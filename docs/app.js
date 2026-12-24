@@ -38,6 +38,11 @@ function toInput() {
   return out;
 }
 
+function resultRow([name, p]) {
+  const bar = `<div class="bar" style="width:${p * 100}%"></div>`;
+  return `<div class="row"><b>${name}</b><div>${bar}</div><span>${Math.round(p * 100)}%</span></div>`;
+}
+
 async function predict() {
   if (!session || !strokes.length) return;
   const input = new ort.Tensor("float32", toInput(), [1, 1, 28, 28]);
@@ -45,10 +50,9 @@ async function predict() {
   const max = Math.max(...logits);
   const exps = logits.map(v => Math.exp(v - max));
   const total = exps.reduce((a, b) => a + b);
-  results.innerHTML = exps.map((v, i) => [classes[i], v / total])
-    .sort((a, b) => b[1] - a[1]).slice(0, 3)
-    .map(([name, p]) => `<div class="row"><b>${name}</b><div><div class="bar" style="width:${p * 100}%"></div></div><span>${Math.round(p * 100)}%</span></div>`)
-    .join("");
+  const scores = exps.map((v, i) => [classes[i], v / total]);
+  scores.sort((a, b) => b[1] - a[1]);
+  results.innerHTML = scores.slice(0, 3).map(resultRow).join("");
 }
 
 function position(event) {

@@ -16,7 +16,7 @@ URL = "https://storage.googleapis.com/quickdraw_dataset/full/numpy_bitmap/{}.npy
 
 
 def load_class(name):
-    """Fetch only the first PER_CLASS drawings with an HTTP range request."""
+    # The full files are large, so request only the first PER_CLASS drawings.
     path = DATA / f"{name}.bin"
     if not path.exists():
         def get(start, end):
@@ -43,7 +43,7 @@ class Net(nn.Module):
 
 
 def augment(x):
-    """Random small shifts, rotation and scale, so hand drawings generalise."""
+    # Small random rotation, scale and shift.
     n = len(x)
     angle = (torch.rand(n, device=x.device) - 0.5) * 0.4
     scale = 1 + (torch.rand(n, device=x.device) - 0.5) * 0.2
@@ -100,12 +100,16 @@ def main():
     predictions = predict(x[test])
     matrix = np.zeros((len(CLASSES), len(CLASSES)), int)
     np.add.at(matrix, (y[test].numpy(), predictions.numpy()), 1)
+    per_class = {}
+    for i, name in enumerate(CLASSES):
+        correct, total = matrix[i, i], matrix[i].sum()
+        per_class[name] = round(float(correct / total), 4)
     metrics = {
         "test_accuracy": round((predictions == y[test]).float().mean().item(), 4),
         "val_history": history,
         "train_images": len(y[train]), "test_images": len(y[test]),
         "parameters": sum(p.numel() for p in model.parameters()),
-        "per_class_accuracy": {c: round(float(matrix[i, i] / matrix[i].sum()), 4) for i, c in enumerate(CLASSES)},
+        "per_class_accuracy": per_class,
         "confusion_matrix": matrix.tolist(),
         "classes": CLASSES,
     }
