@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoodleNet: draw and a neural network guesses</title>
+<style>
+  :root { --bg:#f7f7fb; --card:#fff; --text:#17171f; --muted:#666; --accent:#4f46e5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111118; --card:#1b1b25; --text:#eee; --muted:#aaa; --accent:#8b83ff; } }
+  body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); margin:0 auto; padding:24px 16px; max-width:720px; }
+  h1 { margin:0 0 4px; } p { color:var(--muted); }
+  .card { background:var(--card); border-radius:14px; padding:16px; margin-top:16px; }
+  canvas#pad { background:#000; width:100%; max-width:360px; aspect-ratio:1; display:block; margin:0 auto 12px; border-radius:10px; touch-action:none; cursor:crosshair; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 20px; font-size:1rem; display:block; margin:0 auto; cursor:pointer; }
+  .row { display:grid; grid-template-columns:90px 1fr 48px; gap:8px; align-items:center; margin:8px 0; }
+  .bar { height:12px; background:var(--accent); border-radius:6px; }
+  table { width:100%; border-collapse:collapse; } td { padding:4px; border-bottom:1px solid #8883; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<h1>DoodleNet</h1>
+<p>Draw one of: <span id="classes">…</span>. A CNN trained in PyTorch runs entirely in your browser. Your drawing never leaves your device.</p>
+<div class="card">
+  <canvas id="pad" width="360" height="360" aria-label="Drawing area"></canvas>
+  <button id="clear">Clear</button>
+</div>
+<div class="card" id="results" aria-live="polite">Loading model…</div>
+<div class="card"><h2>Model card</h2><div id="card"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
