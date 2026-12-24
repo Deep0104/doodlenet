@@ -2,7 +2,7 @@
 
 A small CNN I trained in PyTorch on 10 classes of Google's Quick, Draw! data, exported to ONNX and run client-side with onnxruntime-web. No server.
 
-**Live demo:** _add link after deploying_
+**Live demo:** https://deep0104.github.io/doodlenet/
 
 ## Results
 - **97.8%** accuracy on 12,000 held-out test images
